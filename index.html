@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Call Card UI</title>
+  <link rel="stylesheet" href="new.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- LEFT ICONS -->
+  <div class="side-icons">
+    <div class="circle1">+</div>
+    <button class="circle2">⬆</button>
+<button  class="circle3">⬇</button>
+
+  </div>
+
+  <!-- CARD -->
+<div id="cards"></div>
+   <div class="dots">
+        <span class="dot black"></span>
+        <span class="dot purple"></span>
+        <span class="dot brown"></span>
+        <span class="dot green"></span>
+        <div class="dot reset"></div>
+      </div>
+
+<!-- FORM (hidden for now) -->
+<div class="modal">
+  <form class="form-box">
+    <h2 style="color: aliceblue; font-size: 20px;">New Call</h2>
+
+    <label>Image URL</label>
+    <input type="text" name="image" required>
+    <small id="imgMsg" class="error"></small>
+
+    <label>Full Name</label>
+    <input type="text" name="fullname" required>
+    <small id="nameMsg" class="error"></small>
+
+    <label>DATE</label>
+    <input type="date" name="hometown" required>
+    <small id="townMsg" class="error"></small>
+
+    <label class="purpose">Purpose</label>
+    <input type="text" name="purpose" required>
+    <small id="purposeMsg" class="error"></small>
+
+    <label class="cat">Category</label>
+    <small id="radioMsg" class="error"></small>
+    <label class="tag">
+      <input type="radio" name="category" value="emergency" required>
+      <span>Emergency</span>
+    </label>
+
+    <label class="tag">
+      <input type="radio" name="category" value="important">
+      <span>Important</span>
+    </label>
+
+    <label class="tag">
+      <input type="radio" name="category" value="urgent">
+      <span>Urgent</span>
+    </label>
+
+    <label class="tag">
+      <input type="radio" name="category" value="no-rush">
+      <span>No-Rush</span>
+    </label>
+
+    <button type="submit" class="create">Create Note</button>
+    <button type="button" class="closebtn">Close</button>
+  </form>
+</div> 
+
+<script src="script.js"></script>
+</body>
+</html>

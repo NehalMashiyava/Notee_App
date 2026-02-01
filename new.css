@@ -1,0 +1,304 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Poppins, sans-serif;
+}
+
+body {
+  background: #2b2b2b;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* layout */
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* side icons */
+.side-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.circle1 {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.circle2 {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.circle3 {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #3a3a3a;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* card */
+.card {
+  width: 320px;
+  background: #3a3a3a;
+  border-radius: 22px;
+  padding: 18px;
+  color: white;
+  position: relative;
+  z-index: 3;
+}
+/* card animation */
+.card {
+  animation-duration: 0.25s;
+  animation-fill-mode: both;
+}
+
+.slide-up {
+  animation-name: slideUp;
+}
+
+.slide-down {
+  animation-name: slideDown;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.15);
+  transform: translateY(6px);
+  z-index: -1;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.08);
+  transform: translateY(12px);
+  z-index: -2;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+}
+
+.dots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+small {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: red;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  padding: 7px;
+  margin-left: 20px;
+}
+
+.black { background: black; }
+.purple { background: purple; }
+.brown { background: brown; }
+.green { background: teal; }
+
+.card h3 {
+  margin: 12px 0 8px;
+
+}
+
+.info p {
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.8;
+}
+.cls{
+  margin-top: 10px;
+}
+.btns {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.call {
+  background: black;
+  color: white;
+}
+
+.msg {
+  background: #4b4b4b;
+  color: white;
+}
+
+/* modal hidden */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  
+  display: none;          /* pehle hidden */
+  justify-content: center;
+  align-items: center;
+  background: blur(10px);
+  z-index: 999;
+    background: rgba(0,0,0,0.4);   /* thoda dark */
+  backdrop-filter: blur(10px);   /* 👈 BLUR */
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* form */
+.form-box {
+  width: 400px;
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  background-color: #2b2b2b;
+  justify-content: center;
+  align-items: center;
+  /* optional animation feel */
+  transform: translateY(0);
+animation: popup 0.25s ease;
+}
+@keyframes popup {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+
+
+.form-box label {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: white;
+}
+
+label .purpose{
+  margin-top: 50px;
+}
+label .cat{
+  margin-top: 50px;
+}
+.form-box input {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+}
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 20px;          /* radio aur text ke beech space */
+  padding: 8px 14px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* radio size thoda bada */
+.tag input[type="radio"] {
+  width: 10px;
+  height: 10px;
+  accent-color: #15203a; /* blue color */
+}
+
+
+/* hover effect */
+.tag:hover {
+  background-color: #f3f4f6;
+}
+
+
+.create {
+  width: 100%;
+  background: black;
+  color: white;
+  padding: 10px;
+  margin-top: 15px;
+}
+
+.closebtn {
+  width: 100%;
+  background: #ff4d4d;
+  color: white;
+  padding: 10px;
+  margin-top: 10px;
+}
